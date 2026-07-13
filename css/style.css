@@ -17,7 +17,10 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   font-family: var(--font-sans);
@@ -25,6 +28,8 @@ body {
   background: var(--white);
   line-height: 1.65;
   font-size: 16px;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -60,6 +65,7 @@ a { color: inherit; text-decoration: none; }
   padding: 20px 24px;
   max-width: 1180px;
   margin: 0 auto;
+  position: relative;
 }
 
 .logo {
@@ -368,7 +374,7 @@ section { padding: 88px 0; }
 
 .expedition-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 28px;
 }
 
@@ -452,9 +458,8 @@ section { padding: 88px 0; }
 /* Trip summary (Swoop style) */
 .trip-summary {
   background: var(--frost);
-  padding: 40px;
+  padding: 32px 24px;
   border-radius: var(--radius);
-  border-left: 4px solid var(--gold);
 }
 
 .trip-summary h3 {
@@ -470,17 +475,20 @@ section { padding: 88px 0; }
 }
 
 .trip-summary li {
-  padding-left: 24px;
+  padding-left: 18px;
   position: relative;
   color: var(--text);
 }
 
 .trip-summary li::before {
-  content: "→";
+  content: "";
   position: absolute;
   left: 0;
-  color: var(--gold);
-  font-weight: 600;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
 }
 
 /* Route list */
@@ -1038,24 +1046,189 @@ section { padding: 88px 0; }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .nav-links { display: none; }
-  .nav-links.open {
+  .container { padding: 0 16px; }
+
+  section { padding: 56px 0; }
+
+  .header-inner {
+    padding: 14px 16px;
+    padding-right: 60px;
+    min-height: 60px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .menu-toggle {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    z-index: 110;
+  }
+
+  .site-header.menu-open {
+    background: rgba(10, 22, 40, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  nav {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--navy);
-    padding: 24px;
-    gap: 16px;
+    width: 100%;
   }
-  .menu-toggle { display: block; }
+
+  .nav-links { display: none; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--navy);
+    padding: 8px 16px 20px;
+    gap: 0;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+  }
+
+  .nav-links.open li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-links.open li:last-child { border-bottom: none; }
+
+  .nav-links.open a {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .nav-links.open .nav-cta {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .hero-content { padding: 96px 16px 56px; }
+
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.6rem); }
+
+  .hero p { font-size: 1rem; }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-header { margin-bottom: 40px; }
+
+  .section-header h2 { font-size: clamp(1.6rem, 6vw, 2rem); }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .split-content h2 { font-size: 1.75rem; }
+
+  .split-image img { height: 260px; }
+
   .features-grid,
-  .split,
   .booking-tiers,
   .specs-grid,
   .expedition-meta,
-  .footer-grid { grid-template-columns: 1fr; }
-  .split-image img { height: 280px; }
+  .footer-grid,
+  .expedition-cards,
+  .tier-picker {
+    grid-template-columns: 1fr !important;
+  }
+
+  .expedition-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .expedition-card img { height: 200px; }
+
+  .trip-summary { padding: 24px 20px; }
+
+  .route-item {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .route-item::before {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
+  .page-hero-small { padding: 110px 0 48px; }
+
+  .page-hero-small h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); }
+
+  .expedition-hero { min-height: 60vh; padding-bottom: 48px; }
+
+  .cta-band { padding: 56px 16px; }
+
+  .cta-band h2 { font-size: 1.85rem; }
+
+  .site-footer { padding: 40px 0; }
+
+  .data-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px 10px;
+    font-size: 0.78rem;
+    vertical-align: top;
+  }
+
+  .route-map { max-width: 100%; }
+
+  .route-option h3 { font-size: 1.3rem; }
+
+  .fly-cruise-intro { font-size: 0.95rem; }
+
+  .booking-form-wrap,
+  .form-section-inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .btn {
+    padding: 13px 20px;
+    font-size: 0.78rem;
+  }
+
+  .feature-card { padding: 28px 20px; }
+
+  .crew-card { padding: 28px 20px; }
+
+  .tier-card { padding: 28px 20px; }
 }

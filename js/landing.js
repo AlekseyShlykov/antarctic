@@ -58,6 +58,10 @@
 
     document.querySelectorAll('.split-visual-inner').forEach(el => {
       const rect = el.getBoundingClientRect();
+      if (window.innerWidth <= 900) {
+        el.style.transform = 'none';
+        return;
+      }
       const p = Math.max(0, Math.min(1, 1 - rect.top / window.innerHeight));
       el.style.transform = `rotateY(${-8 + p * 8}deg) rotateX(${4 - p * 4}deg) scale(${0.9 + p * 0.1})`;
     });
@@ -81,6 +85,10 @@
   const crewTrack = document.querySelector('.crew-track');
   if (crewSection && crewTrack) {
     window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 900) {
+        crewTrack.style.transform = '';
+        return;
+      }
       const rect = crewSection.getBoundingClientRect();
       if (rect.top < window.innerHeight && rect.bottom > 0) {
         const p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
@@ -101,7 +109,7 @@
       btn.textContent = 'Received. We\'ll be in touch.';
       btn.disabled = true;
       setTimeout(() => {
-        btn.textContent = 'Claim Your Place';
+        btn.textContent = 'Send request';
         btn.disabled = false;
         form.reset();
       }, 4000);

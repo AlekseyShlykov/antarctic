@@ -889,17 +889,59 @@ body.landing-body {
 }
 
 @media (max-width: 900px) {
+  .ld-nav { padding: 14px 16px; }
+
+  .ld-hero-title { font-size: clamp(2.2rem, 12vw, 3.5rem); }
+
+  .ld-hero-sub {
+    font-size: 1rem;
+    padding: 0 16px;
+    max-width: none;
+  }
+
   .split-reveal, .route-pin-sticky, .form-section, .option-cards, .tier-row {
     grid-template-columns: 1fr;
   }
   .split-reveal.reverse { direction: ltr; }
-  .split-visual { height: 50vh; }
+  .split-visual { height: 42vh; min-height: 240px; }
   .route-pin { height: auto; }
-  .route-pin-sticky { position: relative; height: auto; padding: 10vh 0; }
-  .route-pin-right { height: 50vh; }
+  .route-pin-sticky { position: relative; height: auto; padding: 10vh 16px; }
+  .route-pin-right { height: 42vh; min-height: 240px; }
   .morph-panel { height: 300vh; }
-  .morph-slides { padding: 36px 28px; width: 94vw; }
-  .morph-slide { left: 28px; right: 28px; }
-  .crew-card-ld { flex: 0 0 240px; }
-  .float-cluster { opacity: 0.5; transform: scale(0.7); }
+  .morph-sticky { padding: 0 16px; box-sizing: border-box; }
+  .morph-slides {
+    width: 100%;
+    max-width: none;
+    padding: 32px 24px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .morph-slide { left: 24px; right: 24px; }
+  .morph-slide h2 { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+  .morph-slide p { font-size: 1rem; }
+  .crew-scroll-section { overflow: hidden; }
+  .crew-track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 16px 12px;
+    transform: none !important;
+  }
+  .crew-card-ld {
+    flex: 0 0 min(78vw, 280px);
+    scroll-snap-align: start;
+  }
+  .float-cluster { display: none; }
+  .form-section {
+    padding: 10vh 16px;
+    gap: 40px;
+    min-height: auto;
+  }
+  .ld-form { padding: 32px 24px; }
+  .form-copy h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .option-card-ld { transform: none !important; }
+  .interlude-text { padding: 0 16px; font-size: clamp(1.2rem, 5vw, 1.8rem); }
+  .stats-strip { flex-wrap: wrap; gap: 16px; }
+  .stat-item { flex: 1 1 40%; }
+  .ld-scroll-hint { display: none; }
 }
