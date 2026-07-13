@@ -468,19 +468,48 @@ section { padding: 88px 0; }
   margin-bottom: 20px;
 }
 
+ul.trip-summary,
 .trip-summary ul {
   list-style: none;
   display: grid;
   gap: 12px;
+  padding-left: 0;
+  margin: 0;
 }
 
 .trip-summary li {
+  list-style: none;
   padding-left: 18px;
   position: relative;
   color: var(--text);
 }
 
 .trip-summary li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.expedition-highlights {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  padding-left: 0;
+  margin: 0;
+}
+
+.expedition-highlights li {
+  list-style: none;
+  padding-left: 18px;
+  position: relative;
+}
+
+.expedition-highlights li::before {
   content: "";
   position: absolute;
   left: 0;
